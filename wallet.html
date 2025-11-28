@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - Główny Ekran</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Proste style, aby strona wyglądała jak aplikacja */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .mobile-container {
+            width: 100%;
+            max-width: 414px;
+            background-color: #ffffff;
+            height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 80px; /* Miejsce na dolny pasek */
+        }
+        /* Top Nav - Skopiowany z activity.html */
+        .top-nav {
+            display: flex;
+            gap: 24px;
+            padding: 12px 24px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: #6b7280;
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .top-nav .nav-item.active {
+            color: #111827;
+        }
+
+        .top-nav .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #111827;
+        }
+        .main-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+        .info-card {
+            background-color: #0070ba;
+            color: white;
+            padding: 30px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 112, 186, 0.4);
+        }
+        .balance {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .status-message {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .placeholder-text {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 40px;
+            font-size: 16px;
+        }
+        
+        /* Bottom Nav - Skopiowany z activity.html */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 414px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 12px 0 24px 0;
+            border-top: 1px solid #e5e7eb;
+            z-index: 20;
+        }
+
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: #6b7280;
+            text-decoration: none;
+        }
+
+        .bottom-nav .nav-item.active {
+            color: #111827;
+        }
+
+        .center-action {
+            position: relative;
+            top: -10px;
+        }
+
+        .action-button {
+            width: 56px;
+            height: 56px;
+            background-color: #0070ba;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 112, 186, 0.3);
+            margin-bottom: 4px;
+        }
+        .mobile-container::after {
+            content: '';
+            position: fixed;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background-color: #000;
+            border-radius: 100px;
+            z-index: 21;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div style="display: flex; justify-content: space-between; padding: 12px 24px; font-weight: 600; font-size: 15px;">
+            <span>1:00</span>
+            <span>5G 🔋 60%</span>
+        </div>
+
+        <nav class="top-nav">
+            <a href="wallet.html" class="nav-item active">Wallet</a> 
+            <a href="rewards.html" class="nav-item">Rewards</a>
+            <a href="activity.html" class="nav-item">Activity</a> 
+        </nav>
+
+        <main class="main-content">
+            <div class="info-card">
+                <div class="status-message">Current Balance</div>
+                <div class="balance">€ 150.35</div>
+                <div class="status-message">Verified Account</div>
+            </div>
+
+            <div class="placeholder-text">
+                Tutaj mogą być skróty do kart, przycisków lub innych informacji o portfelu.
+            </div>
+
+            </main>
+
+        <nav class="bottom-nav">
+            <a href="wallet.html" class="nav-item active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Home</span>
+            </a>
+            <div class="nav-item center-action">
+                <div class="action-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12M17 20l4-4M17 20l-4-4" />
+                    </svg>
+                </div>
+                <span>Send/Request</span>
+            </div>
+            <a href="wallet.html" class="nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+                <span>Wallet</span>
+            </a>
+        </nav>
+    </div>
+</body>
+</html>
